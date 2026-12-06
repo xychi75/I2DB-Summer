@@ -74,6 +74,12 @@ boot <- bootstrap_chen_fsim(
   n_boot = 20L, seed = 42, cores = 1L
 )
 
+c(requested = boot$n_boot, successful = boot$n_boot_success)
+```
+
+The example uses 20 resamples. The function default is 200. `boot$beta_q025` and `boot$beta_q975` give pointwise bootstrap percentiles over successful refits. Use `cores = 1L` on Windows.
+
+
 # Predicting K1 from PM2.5 exposure curves
 
 `bfda.R` compares five models for predicting the clinical outcome `K1` from a participant's PM2.5 exposure profile. The default profile contains 24 hourly measurements. Each model uses functional principal component analysis (FPCA) to represent the curve and learns a single exposure index from the resulting scores.
@@ -123,8 +129,3 @@ Start with `method_comparison.csv`. It contains one row per model and reports ro
 In the comparison plot, cross-validation error bars show the standard deviation across folds. Test error bars show the standard deviation over 2,000 bootstrap resamples of test participants, with predictions held fixed.
 
 The output directory also contains participant IDs, dates, clinical outcomes and exposure curves. Keep participant-level files outside a public repository.
-
-c(requested = boot$n_boot, successful = boot$n_boot_success)
-```
-
-The example uses 20 resamples. The function default is 200. `boot$beta_q025` and `boot$beta_q975` give pointwise bootstrap percentiles over successful refits. Use `cores = 1L` on Windows.
