@@ -82,7 +82,7 @@ The example uses 20 resamples. The function default is 200. `boot$beta_q025` and
 
 # Predicting K1 from PM2.5 exposure curves
 
-`bfda.R` compares five models for predicting the clinical outcome `K1` from a participant's PM2.5 exposure profile. The default profile contains 24 hourly measurements. Each model uses functional principal component analysis (FPCA) to represent the curve and learns a single exposure index from the resulting scores.
+`bfda.R` compares five models (Chen unadjusted, Chen adjusted, mimBART adjusted, mimBART linear, and mimBART unadjusted) for predicting the clinical outcome `K1` from a participant's PM2.5 exposure profile. The default profile contains 24 hourly measurements. Each model uses functional principal component analysis (FPCA) to represent the curve and learns a single exposure index from the resulting scores. Unfortunately, I am not able to provide the clinical data here, but generating synthetic data of identical patterns could be possible.
 
 ## Models
 
@@ -94,7 +94,7 @@ The example uses 20 resamples. The function default is 200. `boot$beta_q025` and
 
 ## Requirements and inputs
 
-The analysis requires `fdapace`, `posterior`, the companion script `chen_fsim.R`, and the project-specific build of `mimBart` that exports `gfsim_bart_mixed`. Unfortunately, I cannot provide the source of mimBART as it is currently under active development.
+The analysis requires `fdapace`, `posterior`, the companion script `chen_fsim.R`, and the project-specific build of `mimBart` that exports `gfsim_bart_mixed`. Unfortunately, I am not able to provide the source of mimBART as it is currently under active development.
 
 | Default input file | Required columns |
 | --- | --- |
@@ -124,6 +124,5 @@ Start with `method_comparison.csv`. It contains one row per model and reports ro
 | `rmse_comparison.png` and `.pdf` | Cross-validation and held-out test RMSE for all five models. |
 | `cv_folds.csv` | RMSE for each training fold at the selected settings. |
 | `fpca_summary.csv` and `reconstruction.pdf` | Number of retained components, variance explained and example curve reconstructions. |
-| `sessionInfo.txt` | R and package versions used for the run. |
 
 In the comparison plot, cross-validation error bars show the standard deviation across folds. Test error bars show the standard deviation over 2,000 bootstrap resamples of test participants, with predictions held fixed. The output directory also contains participant IDs, dates, clinical outcomes and exposure curves.
