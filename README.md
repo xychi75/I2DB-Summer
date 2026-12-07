@@ -1,6 +1,6 @@
 # Chen-style functional single-index regression
 
-`chen_fsim.R` predicts a scalar outcome from a functional predictor, such as a daily exposure curve. The model represents each curve by its functional principal component scores, combines those scores into a single index, and fits a kernel smoother to estimate how the outcome varies along that index.
+`chen_fsim.R` details the implementation of a single-index functional regression model proposed by Chen et al. (2011). To be specific, it predicts a scalar outcome from a functional predictor, such as a daily exposure curve. The model represents each curve by its functional principal component scores, combines those scores into a single index, and fits a kernel smoother to estimate how the outcome varies along that index.
 
 The script can start from existing scores or estimate the FPCA basis directly from training curves. Sourcing the file loads the functions.
 
@@ -94,7 +94,7 @@ The example uses 20 resamples. The function default is 200. `boot$beta_q025` and
 
 ## Requirements and inputs
 
-The analysis requires `fdapace`, `posterior`, the companion script `chen_fsim.R`, and the project-specific build of `mimBart` that exports `gfsim_bart_mixed`.
+The analysis requires `fdapace`, `posterior`, the companion script `chen_fsim.R`, and the project-specific build of `mimBart` that exports `gfsim_bart_mixed`. Unfortunately, I cannot provide the source of mimBART as it is currently under active development.
 
 | Default input file | Required columns |
 | --- | --- |
@@ -126,6 +126,4 @@ Start with `method_comparison.csv`. It contains one row per model and reports ro
 | `fpca_summary.csv` and `reconstruction.pdf` | Number of retained components, variance explained and example curve reconstructions. |
 | `sessionInfo.txt` | R and package versions used for the run. |
 
-In the comparison plot, cross-validation error bars show the standard deviation across folds. Test error bars show the standard deviation over 2,000 bootstrap resamples of test participants, with predictions held fixed.
-
-The output directory also contains participant IDs, dates, clinical outcomes and exposure curves. Keep participant-level files outside a public repository.
+In the comparison plot, cross-validation error bars show the standard deviation across folds. Test error bars show the standard deviation over 2,000 bootstrap resamples of test participants, with predictions held fixed. The output directory also contains participant IDs, dates, clinical outcomes and exposure curves.
