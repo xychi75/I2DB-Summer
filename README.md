@@ -82,7 +82,7 @@ The example uses 20 resamples. The function default is 200. `boot$beta_q025` and
 
 # Predicting K1 from PM2.5 exposure curves
 
-`bfda.R` compares five models (Chen unadjusted, Chen adjusted, mimBART adjusted, mimBART linear, and mimBART unadjusted) for predicting the clinical outcome `K1` from a participant's PM2.5 exposure profile. The default profile contains 24 hourly measurements. Each model uses functional principal component analysis (FPCA) to represent the curve and learns a single exposure index from the resulting scores. Unfortunately, I am not able to provide the clinical data here, but generating synthetic data of identical patterns could be possible.
+`bfda.R` compares five models (Chen linear, Chen adjusted, naive mimBART, mimBART linear, and mimBART unadjusted) for predicting the clinical outcome `K1` from a participant's PM2.5 exposure profile. The default profile contains 24 hourly measurements. Each model uses functional principal component analysis (FPCA) to represent the curve and learns a single exposure index from the resulting scores. Unfortunately, I am not able to provide the clinical data here, but generating synthetic data of identical patterns could be possible.
 
 ## Models
 
